@@ -65,8 +65,8 @@ export const Hero: React.FC<HeroProps> = ({
     setCurtainRevealed(true);
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 
-    // Play Mast Magan instrumental music as default sound on user gesture
-    audioSynth.start().catch((err) => console.warn("Audio play:", err));
+    // Play background wedding music on unveil unless user explicitly muted it
+    audioSynth.start(false).catch((err) => console.warn("Audio play:", err));
 
     setTimeout(() => {
       setShowCurtain(false);

@@ -25,6 +25,7 @@ export const FloatingAudioButton: React.FC = () => {
   return (
     <motion.button
       type="button"
+      data-audio-toggle="true"
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.94 }}
       onClick={handleToggle}

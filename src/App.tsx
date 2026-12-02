@@ -17,6 +17,7 @@ import {
   getStoredColorTheme,
   applyThemeToDom,
 } from "./utils/themeStore";
+import { audioSynth } from "./utils/audioSynth";
 
 export const App: React.FC = () => {
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -62,9 +63,10 @@ export const App: React.FC = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Apply saved theme on boot & handle hash anchors
+  // Apply saved theme on boot, start background music by default & handle hash anchors
   useEffect(() => {
     applyThemeToDom(getStoredFontTheme(), getStoredColorTheme());
+    audioSynth.enableByDefault();
     if (typeof window !== "undefined" && window.location.hash) {
       const target = window.location.hash.replace("#", "");
       if (target && target !== "story" && target !== "our-story") {

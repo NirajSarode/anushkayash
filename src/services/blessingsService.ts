@@ -4,6 +4,7 @@ export interface BlessingRecord {
   relation: string;
   message: string;
   date: string;
+  timestamp?: string;
   side: 'bride' | 'groom' | 'mutual';
   likes?: number;
 }
@@ -25,17 +26,55 @@ export const sideLabels = {
   mutual: 'Both / Friends',
 } as const;
 
-const DEMO_IDS = new Set(['1', '2', '3']);
+export const DEFAULT_BLESSINGS: BlessingRecord[] = [];
+
+const DEMO_IDS = new Set([
+  '1',
+  '2',
+  '3',
+  'bless-vadhu-1',
+  'bless-var-1',
+  'bless-mutual-1',
+]);
 const DEMO_NAMES = new Set([
   'G K & Rajni Verma',
   'Jugalkishor & Meena Biyani',
   'Rohan, Simran & Friends',
+  'K. L. Verma & Shakuntala Devi',
+  'Madan Lal Biyani & Kachri Bai Biyani',
+  'Ayush, Aditi, Kabir & Tanya',
 ]);
 
 export function isDemoBlessing(b: { id?: string; name?: string }): boolean {
   if (!b) return false;
   if (b.id && DEMO_IDS.has(String(b.id))) return true;
   if (b.name && DEMO_NAMES.has(String(b.name))) return true;
+  return false;
+}
+
+const BLESSINGS_CUTOFF_MS = Date.parse('2026-12-01T18:00:00Z');
+
+export function isAllowedBlessing(b: {
+  id?: string;
+  name?: string;
+  relation?: string;
+  message?: string;
+  timestamp?: string;
+}): boolean {
+  if (!b || isDemoBlessing(b)) return false;
+  const text = `${b.name || ''} ${b.relation || ''} ${b.message || ''}`;
+  if (/no\s*kalesh/i.test(text)) return true;
+
+  if (b.timestamp) {
+    const ts = Date.parse(b.timestamp);
+    if (!Number.isNaN(ts) && ts >= BLESSINGS_CUTOFF_MS) return true;
+  }
+
+  if (b.id && /^\d{13,}$/.test(String(b.id))) {
+    const idMs = Number(b.id);
+    if (!Number.isNaN(idMs) && idMs >= BLESSINGS_CUTOFF_MS) return true;
+  }
+
   return false;
 }
 
@@ -86,15 +125,19 @@ export async function fetchBlessingsFromSheet(): Promise<BlessingRecord[] | null
     const data = await res.json();
 
     if (Array.isArray(data)) {
-      return data.map((item: Record<string, unknown>, idx: number) => ({
-        id: String(item.id || item.ID || `sheet-${idx}-${Date.now()}`),
-        name: String(item.name || item.Name || 'Well Wisher'),
-        relation: String(item.relation || item.Relation || 'Family & Friends'),
-        message: String(item.message || item.Message || ''),
-        date: formatBlessingDate(item.date || item.Date || item.timestamp || item.Timestamp),
-        side: (item.side === 'bride' || item.side === 'groom' ? item.side : 'mutual') as 'bride' | 'groom' | 'mutual',
-        likes: typeof item.likes === 'number' ? item.likes : 1,
-      }));
+      return data.map((item: Record<string, unknown>, idx: number) => {
+        const rawTs = item.timestamp || item.Timestamp;
+        return {
+          id: String(item.id || item.ID || `sheet-${idx}-${Date.now()}`),
+          name: String(item.name || item.Name || 'Well Wisher'),
+          relation: String(item.relation || item.Relation || 'Family & Friends'),
+          message: String(item.message || item.Message || ''),
+          date: formatBlessingDate(item.date || item.Date || rawTs),
+          timestamp: rawTs ? String(rawTs) : undefined,
+          side: (item.side === 'bride' || item.side === 'groom' ? item.side : 'mutual') as 'bride' | 'groom' | 'mutual',
+          likes: typeof item.likes === 'number' ? item.likes : 1,
+        };
+      });
     }
   } catch (err) {
     console.warn('Could not fetch blessings from Google Sheet. Falling back to local cache.', err);

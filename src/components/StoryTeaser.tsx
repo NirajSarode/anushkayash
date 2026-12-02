@@ -104,13 +104,8 @@ export const StoryTeaser: React.FC<StoryTeaserProps> = () => {
               Delhi
             </span>
             <span className="text-sm text-[#D4AF37]">&hearts;</span>
-            <span className="inline-flex flex-col items-center gap-1">
-              <span className="text-xs sm:text-sm normal-case tracking-[0.12em] font-bold text-[#F3E5AB] font-royal-custom hashtag-brand leading-tight">
-                #AnushKaYash
-              </span>
-              <span className="text-xs sm:text-sm normal-case tracking-[0.12em] font-bold text-[#E5CF8E] font-royal-custom hashtag-brand leading-tight">
-                #2states
-              </span>
+            <span className="text-xs sm:text-sm normal-case tracking-[0.12em] font-bold text-[#E5CF8E] font-royal-custom hashtag-brand leading-tight">
+              #2states
             </span>
             <span className="text-sm text-[#D4AF37]">&hearts;</span>
             <span className="text-xs sm:text-sm uppercase tracking-[0.2em] font-bold text-[#FAF7F2] drop-shadow-xs">
@@ -118,29 +113,30 @@ export const StoryTeaser: React.FC<StoryTeaserProps> = () => {
             </span>
           </div>
 
-          {/* ── BESPOKE ROYAL WAX SEAL & GOLDEN THREAD CALLOUT (COMING SOON) ── */}
+          {/* ── BESPOKE ROYAL WAX SEAL & GOLDEN THREAD CALLOUT (#AnushKaYash) ── */}
           <div className="flex flex-col items-center justify-center mt-4 px-2">
             <div
-              className="relative inline-flex items-center gap-3 sm:gap-6 bg-[#1A0407]/90 backdrop-blur-md px-4 sm:px-5 py-2 sm:py-2.5 rounded-full border border-[#D4AF37]/70 shadow-lg cursor-default select-none max-w-full"
+              className="relative inline-flex items-center gap-3 sm:gap-5 bg-[#1A0407]/90 backdrop-blur-md px-4 sm:px-6 py-2 sm:py-2.5 rounded-full border border-[#D4AF37]/70 shadow-lg cursor-default select-none max-w-full"
             >
               {/* Left Fine Gold Hairline */}
               <span className="hidden sm:inline-block sm:w-10 h-[1px] bg-gradient-to-r from-transparent to-[#D4AF37]/80" />
 
-              {/* 3D Molten Wax Seal Stamp */}
-              <div className="cta-wax-seal-stamp shadow-md">
-                <span className="font-marathi text-xs font-bold text-amber-200 select-none tracking-normal drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
-                  ॥ कथा ॥
+              {/* Left 3D Molten Wax Seal Heart */}
+              <div className="cta-wax-seal-stamp cta-wax-seal-stamp--sm shadow-md" aria-hidden="true">
+                <span className="text-[10px] leading-none text-amber-200 select-none drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
+                  &hearts;
                 </span>
               </div>
 
-              {/* Typography Colophon */}
-              <div className="flex flex-col items-start text-left">
-                <span className="font-marathi text-[11px] font-bold text-[#D4AF37] tracking-normal flex items-center gap-1.5">
-                  <span>प्रणयगाथा &middot; शीघ्र ही</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#E5CF8E]" />
-                </span>
-                <span className="font-editorial text-sm sm:text-base uppercase tracking-[0.16em] sm:tracking-[0.26em] font-bold text-[#FAF7F2]">
-                  COMING SOON
+              {/* Wedding Hashtag Colophon */}
+              <span className="font-royal-custom text-sm sm:text-base tracking-[0.12em] font-bold text-[#F3E5AB] hashtag-brand normal-case">
+                #AnushKaYash
+              </span>
+
+              {/* Right 3D Molten Wax Seal Heart */}
+              <div className="cta-wax-seal-stamp cta-wax-seal-stamp--sm shadow-md" aria-hidden="true">
+                <span className="text-[10px] leading-none text-amber-200 select-none drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
+                  &hearts;
                 </span>
               </div>
 

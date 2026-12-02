@@ -158,6 +158,16 @@ h5.font-editorial,
   border-radius: 50%;
   border: 1px dashed rgba(212, 175, 55, 0.55);
 }
+.cta-wax-seal-stamp--sm {
+  width: 26px;
+  height: 26px;
+}
+.cta-wax-seal-stamp--sm::before {
+  inset: -2px;
+}
+.cta-wax-seal-stamp--sm::after {
+  inset: 2.5px;
+}
 
 /* ─────────────────────────────────────────────────────────────
    TACTILE MATERIALITY: 350 GSM LUXURY WEDDING INVITATION CARD

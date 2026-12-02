@@ -295,7 +295,7 @@ export const Events: React.FC<EventsProps> = ({ hideHeader = false }) => {
                                         onClick={() =>
                                           setActiveSwatchKey(isSwatchActive ? null : swatchKey)
                                         }
-                                        className={`w-7 h-7 sm:w-7 sm:h-7 rounded-full shadow-xs border-2 border-white hover:scale-110 transition-transform cursor-pointer focus:outline-none ${isSwatchActive ? 'ring-2 ring-[#8E0E16]/50 scale-110' : ''}`}
+                                        className={`w-7 h-7 sm:w-7 sm:h-7 rounded-full shadow-xs border-2 border-white hover:scale-110 transition-transform cursor-pointer focus:outline-none ${isSwatchActive ? 'ring-2 ring-[#8E0E16]/50 scale-110' : 'ring-1 ring-[#D4AF37]/45'}`}
                                         style={{ backgroundColor: color }}
                                         title={name}
                                         aria-label={`Color swatch: ${name}`}

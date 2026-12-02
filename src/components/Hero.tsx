@@ -149,6 +149,9 @@ export const Hero: React.FC<HeroProps> = ({
   }, [showCurtain, curtainRevealed]);
 
   const handleCurtainTouchEnd = () => {
+    if (!audioSynth.getIsPlaying() && !audioSynth.getIsMuted()) {
+      audioSynth.start(false).catch(() => {});
+    }
     handleUnveil();
   };
 

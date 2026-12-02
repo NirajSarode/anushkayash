@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 760" width="760" height="760" fill="none">
+  <defs>
+    <!-- Copperplate Etching Patterns -->
+    <pattern id="fineHatchRight" width="4" height="4" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="4" stroke="#8F6826" stroke-width="0.5" stroke-opacity="0.45" />
+    </pattern>
+    <pattern id="fineHatchLeft" width="5" height="5" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#9A6C20" stroke-width="0.5" stroke-opacity="0.4" />
+    </pattern>
+    <pattern id="denseHatch" width="3" height="3" patternTransform="rotate(35 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="3" stroke="#764309" stroke-width="0.55" stroke-opacity="0.5" />
+    </pattern>
+  </defs>
+
+  <!-- ── 1. DISTANT HIGH MOUNTAIN CREST (Kalsubai & Highest Sahyadri Escarpments) ── -->
+  <!-- Main Peak Silhouette Outlines -->
+  <g stroke="#9A6C20" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Peak 1: Central Majestic Peak (Kalsubai) -->
+    <path d="M 365 142 
+             C 362 165, 348 200, 335 235 
+             C 315 285, 280 340, 250 395 
+             C 220 450, 180 510, 140 570" />
+    <path d="M 365 142 
+             C 375 160, 395 200, 410 230 
+             C 435 280, 465 330, 485 375
+             C 505 420, 520 470, 530 520" />
+    
+    <!-- Central Ridge Spine of Main Peak -->
+    <path d="M 365 142 
+             C 368 180, 360 230, 370 280 
+             C 382 340, 395 400, 400 460
+             C 405 510, 408 560, 410 610" stroke-width="1.1" stroke="#764309" />
+
+    <!-- Peak 2: Steep Jagged Pinnacle (Harihar Fort / Kasara Crag) -->
+    <path d="M 520 185 
+             C 515 210, 495 250, 485 285
+             C 475 320, 465 360, 455 395" />
+    <path d="M 520 185 
+             C 538 215, 565 260, 590 305
+             C 625 365, 660 430, 690 495
+             C 715 540, 735 580, 745 615" />
+    <path d="M 520 185 
+             C 525 220, 535 270, 540 320 
+             C 550 380, 555 440, 560 500" stroke-width="1.0" stroke="#764309" />
+
+    <!-- Peak 3: Western Ghats Stepped Plateau (Left Ridge) -->
+    <path d="M 195 240 
+             C 185 265, 160 300, 140 335
+             C 115 380, 85 430, 60 480
+             C 40 525, 25 565, 18 600" />
+    <path d="M 195 240 
+             C 215 270, 245 320, 270 365
+             C 290 405, 305 445, 315 480" />
+    <path d="M 195 240 
+             C 190 280, 185 330, 180 380
+             C 175 430, 170 480, 165 530" stroke-width="0.9" stroke="#764309" />
+  </g>
+
+  <!-- ── 2. DELICATE HORIZONTAL GEOLOGICAL CONTOUR STRATA ── -->
+  <!-- Horizontal Basalt Lava Flow Contours characteristic of Sahyadri Ghats -->
+  <g stroke="#B58A3E" stroke-width="0.6" stroke-opacity="0.5" stroke-linecap="round">
+    <!-- Peak 1 Contours (Sunlit West Face) -->
+    <path d="M 345 200 Q 355 205 365 202" />
+    <path d="M 330 245 Q 350 250 366 246" />
+    <path d="M 310 295 Q 340 302 368 296" />
+    <path d="M 285 350 Q 330 360 375 352" />
+    <path d="M 260 410 Q 320 422 385 412" />
+    <path d="M 230 475 Q 310 490 395 478" />
+    <path d="M 195 545 Q 295 565 405 548" />
+
+    <!-- Peak 2 Contours (Sunlit Face) -->
+    <path d="M 525 220 Q 535 224 545 221" />
+    <path d="M 515 260 Q 532 266 550 262" />
+    <path d="M 500 310 Q 528 318 560 312" />
+    <path d="M 480 365 Q 520 375 575 368" />
+    <path d="M 465 425 Q 515 438 595 428" />
+    <path d="M 450 490 Q 510 505 615 492" />
+
+    <!-- Peak 3 Contours -->
+    <path d="M 180 270 Q 188 273 195 271" />
+    <path d="M 165 315 Q 180 320 192 316" />
+    <path d="M 145 365 Q 170 372 188 367" />
+    <path d="M 120 425 Q 155 435 182 428" />
+    <path d="M 90 490 Q 140 502 175 492" />
+  </g>
+
+  <!-- ── 3. DELICATE VERTICAL ETCHING HATCHING (Cliff Facets & Rock Couloirs) ── -->
+  <!-- Shadow Face of Main Peak 1 (East Face) -->
+  <g stroke="#8F6826" stroke-width="0.5" stroke-opacity="0.45">
+    <!-- Fine delicate hatching lines along shadow facet -->
+    <path d="M 368 180 L 385 195 M 367 195 L 388 212 M 366 210 L 392 230 M 365 225 L 396 248 M 364 240 L 401 266 M 365 255 L 406 284" />
+    <path d="M 368 275 L 415 308 M 370 295 L 422 330 M 373 315 L 430 352 M 376 335 L 438 374 M 380 355 L 446 396 M 384 375 L 454 418" />
+    <path d="M 388 400 L 465 445 M 392 425 L 475 472 M 396 450 L 485 500 M 400 475 L 495 528 M 404 500 L 505 555" />
+    
+    <!-- Shadow Face of Pinnacle Peak 2 -->
+    <path d="M 525 210 L 545 225 M 527 225 L 552 242 M 529 240 L 560 260 M 532 255 L 568 278 M 535 270 L 576 296 M 538 285 L 584 314" />
+    <path d="M 542 305 L 595 338 M 545 325 L 606 360 M 548 345 L 618 382 M 552 365 L 630 404 M 555 385 L 642 426 M 558 405 L 654 448" />
+    <path d="M 562 430 L 670 475 M 565 455 L 685 502 M 568 480 L 700 530 M 572 505 L 715 558" />
+
+    <!-- Shadow Face of Left Peak 3 -->
+    <path d="M 190 260 L 208 275 M 188 275 L 214 292 M 186 290 L 220 310 M 185 305 L 226 328 M 183 320 L 232 346" />
+    <path d="M 180 345 L 240 372 M 178 365 L 248 395 M 176 385 L 256 418 M 174 405 L 264 440 M 172 425 L 272 462" />
+    <path d="M 170 450 L 282 490 M 168 475 L 292 518 M 166 500 L 302 545" />
+  </g>
+
+  <!-- ── 4. CROSS-HATCH SHADING FOR CLIFF RIDGES & ROCK OVERHANGS ── -->
+  <g stroke="#764309" stroke-width="0.45" stroke-opacity="0.35">
+    <!-- Crosshatch accent along deep ravines -->
+    <path d="M 385 195 L 368 210 M 392 230 L 366 245 M 401 266 L 368 285 M 415 308 L 373 330 M 430 352 L 380 375" />
+    <path d="M 446 396 L 392 422 M 465 445 L 400 475 M 485 500 L 408 535" />
+    <path d="M 545 225 L 528 240 M 560 260 L 532 275 M 576 296 L 542 315 M 595 338 L 548 360 M 618 382 L 555 405" />
+    <path d="M 642 426 L 565 452 M 670 475 L 572 505" />
+  </g>
+
+  <!-- ── 5. FOREGROUND IGATPURI VALLEY FOOTHILLS (Low Undulating Ridges) ── -->
+  <g stroke="#9A6C20" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Foreground Ridge 1 -->
+    <path d="M 40 580 
+             C 120 540, 210 550, 310 515
+             C 410 480, 520 530, 620 490
+             C 670 470, 715 500, 750 535" />
+    <!-- Foreground Ridge 2 -->
+    <path d="M 10 635 
+             C 110 595, 230 615, 340 575
+             C 450 535, 560 585, 660 550
+             C 700 535, 730 550, 755 580" />
+    
+    <!-- Delicate Grass / Slope Stipple Strokes on Foreground Ridges -->
+    <path d="M 180 570 L 180 578 M 220 565 L 220 574 M 260 555 L 260 564 M 300 545 L 300 555" stroke-width="0.5" stroke-opacity="0.4" />
+    <path d="M 420 525 L 420 535 M 460 530 L 460 540 M 500 532 L 500 542 M 540 528 L 540 538" stroke-width="0.5" stroke-opacity="0.4" />
+    <path d="M 120 625 L 120 634 M 160 620 L 160 629 M 200 615 L 200 624 M 240 610 L 240 620" stroke-width="0.5" stroke-opacity="0.4" />
+  </g>
+
+  <!-- ── 6. SACRED CELESTIAL AURA / MUHURAT RAYS (Like Yumisani Heritage Crest) ── -->
+  <g stroke="#D4AF37" stroke-width="0.5" stroke-dasharray="2,4" stroke-opacity="0.3">
+    <!-- Concentric Celestial Halo above Kalsubai Peak -->
+    <circle cx="365" cy="142" r="50" />
+    <circle cx="365" cy="142" r="90" />
+    <circle cx="365" cy="142" r="140" stroke-dasharray="3,7" stroke-opacity="0.2" />
+  </g>
+</svg>

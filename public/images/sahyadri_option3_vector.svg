@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" fill="none">
+  <defs>
+    <linearGradient id="mtnGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stopColor="#B58A3E" stopOpacity="0.85"/>
+      <stop offset="60%" stopColor="#9A6C20" stopOpacity="0.45"/>
+      <stop offset="100%" stopColor="#D4AF37" stopOpacity="0.05"/>
+    </linearGradient>
+    <pattern id="hatch45" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#9A6C20" stroke-width="0.7" stroke-opacity="0.35"/>
+    </pattern>
+    <pattern id="hatch135" width="8" height="8" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#B58A3E" stroke-width="0.6" stroke-opacity="0.3"/>
+    </pattern>
+  </defs>
+
+  <!-- Distant High Peaks (Sahyadri Kalsubai Ridge) -->
+  <path d="M 50 480 
+           L 180 340 L 250 380 L 380 240 L 460 310 L 530 200 L 610 280 L 720 180 L 800 290 L 920 220 L 980 480"
+        stroke="#9A6C20" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+  
+  <!-- Shading on Distant Peaks -->
+  <path d="M 530 200 L 570 250 L 610 280 L 580 330 L 530 200 Z" fill="url(#hatch45)"/>
+  <path d="M 720 180 L 760 240 L 800 290 L 770 340 L 720 180 Z" fill="url(#hatch45)"/>
+  <path d="M 380 240 L 420 280 L 460 310 L 420 350 L 380 240 Z" fill="url(#hatch45)"/>
+
+  <!-- Mid-Ground Escarpments (Igatpuri Ghat Contours) -->
+  <path d="M 20 540 
+           C 120 480, 220 490, 310 430
+           C 400 370, 480 430, 560 360
+           C 650 310, 750 390, 840 330
+           C 920 290, 960 420, 990 560"
+        stroke="#B58A3E" stroke-width="1.8" fill="none"/>
+  
+  <!-- Striation Hatching along Ghat Escarpment -->
+  <g stroke="#9A6C20" stroke-width="0.8" stroke-opacity="0.4">
+    <!-- Vertical Ravine Lines -->
+    <path d="M 310 430 Q 330 480 340 540"/>
+    <path d="M 325 435 Q 345 485 355 540"/>
+    <path d="M 560 360 Q 580 430 595 520"/>
+    <path d="M 575 365 Q 595 435 610 520"/>
+    <path d="M 840 330 Q 860 410 875 510"/>
+    <path d="M 855 335 Q 875 415 890 510"/>
+  </g>
+
+  <!-- Foreground Foothills & Valley Plateaus -->
+  <path d="M 0 620 
+           Q 200 540 400 590 
+           T 800 560 
+           Q 920 540 1000 620"
+        stroke="#7E5618" stroke-width="2.2" fill="none"/>
+  
+  <!-- Subtle Stipple / Hatch Base -->
+  <path d="M 0 620 Q 200 540 400 590 T 800 560 Q 920 540 1000 620 L 1000 750 L 0 750 Z" 
+        fill="url(#hatch135)" opacity="0.5"/>
+
+  <!-- Sacred Vedic Sun / Mandala Radiance behind Kalsubai Peak -->
+  <circle cx="530" cy="200" r="140" stroke="#D4AF37" stroke-width="0.6" stroke-dasharray="3,5" stroke-opacity="0.4"/>
+  <circle cx="530" cy="200" r="180" stroke="#D4AF37" stroke-width="0.5" stroke-dasharray="2,6" stroke-opacity="0.3"/>
+</svg>

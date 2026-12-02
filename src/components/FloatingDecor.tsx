@@ -1,279 +1,351 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from "react";
 
-interface Particle {
-  x: number;
-  y: number;
-  size: number;
-  speedY: number;
-  speedX: number;
-  swayOffset: number;
-  swaySpeed: number;
-  swayDistance: number;
-  rotation: number;
-  rotationSpeed: number;
-  flip: number;
-  flipSpeed: number;
-  opacity: number;
-  baseOpacity: number;
-  twinklePhase: number;
-  twinkleSpeed: number;
-  type: 'rose' | 'mogra' | 'sparkle' | 'gold_dot';
-  hueVariation: number;
+type PetalTheme = "red" | "golden";
+
+/**
+ * Petal particle physics engineered to match the falling petal
+ * mechanics, frequency, speed, and count of https://www.yumisani.com/,
+ * with two custom adjustments:
+ * 1. Palette shifted to rich royal red & warm golden.
+ * 2. Dimensions slightly scaled down for a refined, dainty aesthetic.
+ */
+class PetalParticle {
+  x = 0;
+  y = 0;
+  w = 0;
+  h = 0;
+  opacity = 1;
+  flip = 0;
+  rotation = 0;
+  xSpeed = 0;
+  ySpeed = 0;
+  flipSpeed = 0;
+  rotationSpeed = 0;
+  swayAmplitude = 0;
+  swayPhase = 0;
+  theme: PetalTheme = "red";
+
+  reset(
+    bounds: { width: number; height: number },
+    isInitial = false,
+    isMobile = false,
+  ) {
+    this.x = Math.random() * (bounds.width + 120) - 60;
+    this.y = isInitial
+      ? Math.random() * bounds.height * 2.0 - bounds.height * 1.2
+      : -30 - Math.random() * bounds.height * 0.45;
+
+    // Yumisani baseline: w: 18–34px, h: 14–26px
+    // Reduced slightly: w: 13–24px, h: 10–18.5px
+    const sizeMultiplier = isMobile ? 0.65 : 0.72;
+    this.w = (18 + Math.random() * 14) * sizeMultiplier;
+    this.h = (14 + Math.random() * 11) * sizeMultiplier;
+
+    this.opacity = 0.55 + Math.random() * 0.35;
+    this.flip = Math.random() * Math.PI * 2;
+    this.rotation = (Math.random() - 0.5) * 1.2;
+
+    // Gentle drift speeds
+    this.xSpeed = 0.25 + Math.random() * 0.55;
+    this.ySpeed = 0.55 + Math.random() * 0.65;
+    this.flipSpeed = 0.015 + Math.random() * 0.02;
+    this.rotationSpeed = (Math.random() - 0.5) * 0.018;
+    this.swayAmplitude = 6 + Math.random() * 12;
+    this.swayPhase = Math.random() * Math.PI * 2;
+
+    // Balanced 58% Royal Red, 42% Golden
+    this.theme = Math.random() < 0.58 ? "red" : "golden";
+  }
+
+  update(
+    bounds: { width: number; height: number },
+    time: number,
+    wind: number,
+    speedMultiplier = 1,
+    isMobile = false,
+  ) {
+    this.x += (this.xSpeed + wind * 0.12) * speedMultiplier;
+    this.y += this.ySpeed * speedMultiplier;
+    this.flip += this.flipSpeed * speedMultiplier;
+    this.rotation += this.rotationSpeed * speedMultiplier;
+    this.swayPhase += 0.012 * speedMultiplier;
+
+    if (this.y > bounds.height + 32 || this.x > bounds.width + 40) {
+      this.reset(bounds, false, isMobile);
+    }
+
+    const drawX =
+      this.x +
+      Math.sin(time * 0.0012 + this.swayPhase) * this.swayAmplitude +
+      wind;
+    const drawY = this.y;
+    const scaleX = 0.72 + Math.abs(Math.cos(this.flip)) * 0.42;
+    const scaleY = 0.82 + Math.abs(Math.sin(this.flip)) * 0.22;
+
+    return {
+      drawX,
+      drawY,
+      scaleX,
+      scaleY,
+    };
+  }
 }
+
+// 1. Offscreen Sprite: Royal Red Rose Petal (rich scarlet, ruby & velvet crimson red)
+const createRedPetalSprite = (): HTMLCanvasElement => {
+  const canvas = document.createElement("canvas");
+  canvas.width = 96;
+  canvas.height = 96;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return canvas;
+
+  const grad = ctx.createLinearGradient(18, 10, 68, 82);
+  grad.addColorStop(0, "rgba(235, 28, 48, 0.99)"); // Vibrant scarlet red tip (zero pink)
+  grad.addColorStop(0.28, "rgba(202, 18, 38, 0.98)"); // Rich ruby red
+  grad.addColorStop(0.68, "rgba(156, 12, 28, 0.98)"); // Deep royal crimson
+  grad.addColorStop(1, "rgba(96, 6, 16, 0.97)"); // Velvet dark burgundy shadow
+
+  ctx.save();
+  ctx.translate(48, 48);
+  ctx.rotate(-0.22);
+
+  // Exact Yumisani organic curved petal contour
+  ctx.beginPath();
+  ctx.moveTo(0, -34);
+  ctx.bezierCurveTo(22, -30, 34, -8, 30, 14);
+  ctx.bezierCurveTo(26, 36, 10, 44, 0, 42);
+  ctx.bezierCurveTo(-11, 44, -27, 35, -30, 14);
+  ctx.bezierCurveTo(-33, -8, -22, -30, 0, -34);
+  ctx.closePath();
+
+  ctx.fillStyle = grad;
+  ctx.shadowColor = "rgba(185, 12, 28, 0.40)";
+  ctx.shadowBlur = 10;
+  ctx.fill();
+
+  ctx.shadowBlur = 0;
+  ctx.strokeStyle = "rgba(255, 90, 105, 0.35)";
+  ctx.lineWidth = 1.3;
+  ctx.stroke();
+
+  // Subtle inner velvet luster (warm golden-red sheen, no blush pink)
+  const highlight = ctx.createRadialGradient(-8, -12, 2, 0, 0, 34);
+  highlight.addColorStop(0, "rgba(255, 130, 142, 0.65)");
+  highlight.addColorStop(0.42, "rgba(220, 26, 44, 0.28)");
+  highlight.addColorStop(1, "rgba(150, 10, 25, 0)");
+
+  ctx.fillStyle = highlight;
+  ctx.beginPath();
+  ctx.ellipse(-6, -8, 18, 24, -0.24, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Subtle center vein
+  ctx.strokeStyle = "rgba(90, 5, 15, 0.42)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(0, -26);
+  ctx.quadraticCurveTo(3, 4, 0, 30);
+  ctx.stroke();
+
+  ctx.restore();
+  return canvas;
+};
+
+// 2. Offscreen Sprite: Golden Petal (rich 24K temple gold & warm lustrous amber)
+const createGoldenPetalSprite = (): HTMLCanvasElement => {
+  const canvas = document.createElement("canvas");
+  canvas.width = 96;
+  canvas.height = 96;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return canvas;
+
+  const grad = ctx.createLinearGradient(18, 10, 68, 82);
+  grad.addColorStop(0, "rgba(248, 206, 86, 0.96)"); // Luminous warm gold tip
+  grad.addColorStop(0.32, "rgba(229, 178, 52, 0.95)"); // Radiant 24K temple gold
+  grad.addColorStop(0.70, "rgba(212, 152, 34, 0.94)"); // Rich lustrous satin gold
+  grad.addColorStop(1, "rgba(176, 118, 22, 0.90)"); // Warm burnished amber-gold base
+
+  ctx.save();
+  ctx.translate(48, 48);
+  ctx.rotate(-0.22);
+
+  ctx.beginPath();
+  ctx.moveTo(0, -34);
+  ctx.bezierCurveTo(22, -30, 34, -8, 30, 14);
+  ctx.bezierCurveTo(26, 36, 10, 44, 0, 42);
+  ctx.bezierCurveTo(-11, 44, -27, 35, -30, 14);
+  ctx.bezierCurveTo(-33, -8, -22, -30, 0, -34);
+  ctx.closePath();
+
+  ctx.fillStyle = grad;
+  ctx.shadowColor = "rgba(212, 165, 40, 0.35)";
+  ctx.shadowBlur = 8;
+  ctx.fill();
+
+  ctx.shadowBlur = 0;
+  ctx.strokeStyle = "rgba(212, 165, 45, 0.65)";
+  ctx.lineWidth = 1.1;
+  ctx.stroke();
+
+  const highlight = ctx.createRadialGradient(-8, -12, 2, 0, 0, 34);
+  highlight.addColorStop(0, "rgba(255, 232, 140, 0.60)");
+  highlight.addColorStop(0.42, "rgba(242, 198, 72, 0.25)");
+  highlight.addColorStop(1, "rgba(212, 160, 40, 0)");
+
+  ctx.fillStyle = highlight;
+  ctx.beginPath();
+  ctx.ellipse(-6, -8, 18, 24, -0.24, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.strokeStyle = "rgba(158, 102, 18, 0.38)";
+  ctx.lineWidth = 0.9;
+  ctx.beginPath();
+  ctx.moveTo(0, -26);
+  ctx.quadraticCurveTo(3, 4, 0, 30);
+  ctx.stroke();
+
+  ctx.restore();
+  return canvas;
+};
 
 export const FloatingDecor: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+    if (!canvas || prefersReducedMotion) return;
+
+    const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let animationFrameId: number;
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
+    // Generate pre-rendered vector-crisp petal sprites
+    const redSprite = createRedPetalSprite();
+    const goldSprite = createGoldenPetalSprite();
 
-    const handleResize = () => {
-      if (!canvas) return;
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    };
-    window.addEventListener('resize', handleResize);
-
+    let width = window.innerWidth;
+    let height = window.innerHeight;
     const isMobile = width < 768;
-    const count = isMobile ? 18 : 34;
 
-    const createParticle = (initialYRandom = true): Particle => {
-      const types: Array<Particle['type']> = ['rose', 'rose', 'mogra', 'sparkle', 'gold_dot'];
-      const type = types[Math.floor(Math.random() * types.length)];
-      const size =
-        type === 'rose'
-          ? Math.random() * 12 + 10
-          : type === 'mogra'
-          ? Math.random() * 9 + 7
-          : type === 'sparkle'
-          ? Math.random() * 8 + 6
-          : Math.random() * 3 + 1.5;
+    // Reduced petal frequency (16 on desktop, 10 on mobile)
+    const petalCount = isMobile ? 10 : 16;
+    const petals = Array.from({ length: petalCount }, () => {
+      const p = new PetalParticle();
+      p.reset({ width, height }, true, isMobile);
+      return p;
+    });
 
-      const baseOpacity =
-        type === 'rose'
-          ? Math.random() * 0.25 + 0.2
-          : type === 'mogra'
-          ? Math.random() * 0.28 + 0.22
-          : type === 'sparkle'
-          ? Math.random() * 0.45 + 0.25
-          : Math.random() * 0.35 + 0.2;
+    const dprCap = 1.5;
+    const maxFps = 60;
+    const minFrameInterval = 1000 / maxFps;
+    let animId = 0;
+    let isDisposed = false;
+    let lastFrameTime = 0;
 
-      return {
-        x: Math.random() * width,
-        y: initialYRandom ? Math.random() * height : -20,
-        size,
-        speedY: Math.random() * 0.6 + 0.35,
-        speedX: Math.random() * 0.3 - 0.15,
-        swayOffset: Math.random() * Math.PI * 2,
-        swaySpeed: Math.random() * 0.015 + 0.008,
-        swayDistance: Math.random() * 25 + 15,
-        rotation: Math.random() * Math.PI * 2,
-        rotationSpeed: (Math.random() - 0.5) * 0.02,
-        flip: Math.random() * Math.PI,
-        flipSpeed: Math.random() * 0.018 + 0.008,
-        opacity: baseOpacity,
-        baseOpacity,
-        twinklePhase: Math.random() * Math.PI * 2,
-        twinkleSpeed: Math.random() * 0.04 + 0.02,
-        type,
-        hueVariation: Math.random() * 20 - 10,
-      };
+    const updateDimensions = () => {
+      if (!canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, dprCap);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.max(1, Math.round(width * dpr));
+      canvas.height = Math.max(1, Math.round(height * dpr));
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    const particles: Particle[] = Array.from({ length: count }, () => createParticle(true));
+    updateDimensions();
+    window.addEventListener("resize", updateDimensions);
 
-    // Listen to scroll to add gentle dynamic flow
-    let lastScrollY = window.scrollY;
-    let scrollVelocity = 0;
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      scrollVelocity = Math.min(Math.max((currentScrollY - lastScrollY) * 0.08, -2), 3);
-      lastScrollY = currentScrollY;
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-
-    // Drawing helpers
-    const drawRosePetal = (p: Particle) => {
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rotation);
-      ctx.scale(Math.cos(p.flip), 1);
-      ctx.globalAlpha = p.opacity;
-
-      const grad = ctx.createLinearGradient(0, -p.size, 0, p.size);
-      grad.addColorStop(0, '#E8998D'); // Soft Coral Rose
-      grad.addColorStop(0.5, '#C25B6C'); // Deep Petal Pink
-      grad.addColorStop(1, '#8E3E58'); // Deep Plum-Rose
-
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      // Curved organic petal shape
-      ctx.moveTo(0, -p.size);
-      ctx.bezierCurveTo(p.size * 0.8, -p.size * 0.6, p.size * 0.9, p.size * 0.6, 0, p.size);
-      ctx.bezierCurveTo(-p.size * 0.9, p.size * 0.6, -p.size * 0.8, -p.size * 0.6, 0, -p.size);
-      ctx.closePath();
-      ctx.fill();
-
-      // Subtle delicate center petal rib
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
-      ctx.lineWidth = 0.6;
-      ctx.beginPath();
-      ctx.moveTo(0, -p.size * 0.7);
-      ctx.quadraticCurveTo(p.size * 0.1, 0, 0, p.size * 0.8);
-      ctx.stroke();
-
-      ctx.restore();
-    };
-
-    const drawMograPetal = (p: Particle) => {
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rotation);
-      ctx.scale(Math.cos(p.flip), 1);
-      ctx.globalAlpha = p.opacity;
-
-      const grad = ctx.createRadialGradient(0, p.size * 0.3, 0, 0, 0, p.size);
-      grad.addColorStop(0, '#FFF5D6'); // Warm gold core
-      grad.addColorStop(0.4, '#FFFFF5'); // Pure mogra white
-      grad.addColorStop(1, '#EADBCE'); // Soft champagne edge
-
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      // Slender jasmine / mogra petal
-      ctx.moveTo(0, -p.size);
-      ctx.bezierCurveTo(p.size * 0.55, -p.size * 0.4, p.size * 0.55, p.size * 0.5, 0, p.size);
-      ctx.bezierCurveTo(-p.size * 0.55, p.size * 0.5, -p.size * 0.55, -p.size * 0.4, 0, -p.size);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.restore();
-    };
-
-    const drawSparkle = (p: Particle) => {
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rotation);
-      ctx.globalAlpha = p.opacity;
-
-      // 4-point golden starburst
-      const s = p.size;
-      const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, s);
-      grad.addColorStop(0, '#FFFBEB');
-      grad.addColorStop(0.4, '#FDE047');
-      grad.addColorStop(1, 'transparent');
-
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.moveTo(0, -s);
-      ctx.quadraticCurveTo(0, 0, s, 0);
-      ctx.quadraticCurveTo(0, 0, 0, s);
-      ctx.quadraticCurveTo(0, 0, -s, 0);
-      ctx.quadraticCurveTo(0, 0, 0, -s);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.restore();
-    };
-
-    const drawGoldDot = (p: Particle) => {
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.globalAlpha = p.opacity;
-
-      const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, p.size * 2);
-      grad.addColorStop(0, 'rgba(253, 224, 71, 0.9)');
-      grad.addColorStop(0.5, 'rgba(217, 119, 6, 0.4)');
-      grad.addColorStop(1, 'transparent');
-
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(0, 0, p.size, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.restore();
-    };
-
-    let time = 0;
-    const render = () => {
-      time += 1;
-      ctx.clearRect(0, 0, width, height);
-
-      // Decay scroll velocity
-      scrollVelocity *= 0.92;
-
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-
-        // Sway motion
-        p.swayOffset += p.swaySpeed;
-        const swayX = Math.sin(p.swayOffset) * p.swayDistance;
-
-        // Position update
-        p.y += p.speedY + scrollVelocity;
-        p.x += p.speedX + Math.sin(p.swayOffset * 0.8) * 0.3;
-        p.rotation += p.rotationSpeed;
-        p.flip += p.flipSpeed;
-
-        // Twinkle for sparkles
-        if (p.type === 'sparkle' || p.type === 'gold_dot') {
-          p.twinklePhase += p.twinkleSpeed;
-          p.opacity = p.baseOpacity * (0.6 + 0.4 * Math.sin(p.twinklePhase));
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        if (animId) {
+          window.cancelAnimationFrame(animId);
+          animId = 0;
         }
+      } else if (!animId && !isDisposed) {
+        lastFrameTime = performance.now() - minFrameInterval;
+        animId = window.requestAnimationFrame(loop);
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
-        // Draw particle
-        const renderX = p.x + swayX * 0.15;
-        const tempX = p.x;
-        p.x = renderX;
-
-        if (p.type === 'rose') {
-          drawRosePetal(p);
-        } else if (p.type === 'mogra') {
-          drawMograPetal(p);
-        } else if (p.type === 'sparkle') {
-          drawSparkle(p);
-        } else {
-          drawGoldDot(p);
-        }
-
-        p.x = tempX;
-
-        // Reset when out of screen
-        if (p.y > height + 30) {
-          particles[i] = createParticle(false);
-        } else if (p.y < -40 && scrollVelocity < 0) {
-          particles[i].y = height + 10;
-        }
-        if (p.x > width + 40) p.x = -20;
-        if (p.x < -40) p.x = width + 20;
+    const loop = (timestamp: number) => {
+      if (isDisposed || document.hidden) {
+        animId = 0;
+        return;
       }
 
-      animationFrameId = requestAnimationFrame(render);
+      if (timestamp - lastFrameTime < minFrameInterval) {
+        animId = window.requestAnimationFrame(loop);
+        return;
+      }
+      lastFrameTime = timestamp;
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Exact wind function from Yumisani:
+      const wind =
+        Math.sin(timestamp * 0.0009) * 2.6 + Math.cos(timestamp * 0.0016) * 1.2;
+
+      for (const p of petals) {
+        const { drawX, drawY, scaleX, scaleY } = p.update(
+          { width, height },
+          timestamp,
+          wind,
+          1,
+          isMobile,
+        );
+
+        ctx.save();
+        ctx.globalAlpha = p.opacity;
+        ctx.translate(drawX, drawY);
+
+        // Exact rotation sway oscillation from Yumisani:
+        ctx.rotate(
+          p.rotation + Math.sin(timestamp * 0.0008 + p.swayPhase) * 0.18,
+        );
+
+        const sprite = p.theme === "red" ? redSprite : goldSprite;
+        ctx.drawImage(
+          sprite,
+          -p.w * 0.5,
+          -p.h * 0.5,
+          p.w * scaleX,
+          p.h * scaleY,
+        );
+
+        ctx.restore();
+      }
+
+      animId = window.requestAnimationFrame(loop);
     };
 
-    render();
+    animId = window.requestAnimationFrame(loop);
 
     return () => {
-      window.removeEventListener('resize', handleResize);
-      window.removeEventListener('scroll', handleScroll);
-      cancelAnimationFrame(animationFrameId);
+      isDisposed = true;
+      if (animId) {
+        window.cancelAnimationFrame(animId);
+        animId = 0;
+      }
+      window.removeEventListener("resize", updateDimensions);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
     };
   }, []);
 
   return (
     <canvas
       ref={canvasRef}
-      className="pointer-events-none fixed inset-0 z-0 will-change-transform"
+      className="pointer-events-none fixed inset-0 z-[1]"
       style={{
-        width: '100vw',
-        height: '100vh',
+        width: "100vw",
+        height: "100vh",
+        opacity: 0.88,
       }}
+      aria-hidden="true"
     />
   );
 };

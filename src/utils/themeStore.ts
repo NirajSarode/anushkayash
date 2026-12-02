@@ -107,13 +107,13 @@ export const COLOR_PALETTES: ColorPalette[] = [
     id: 'minimalist-red-gold',
     name: 'Minimalist Red & Satin Gold',
     tag: 'Minimalist Edition (Active)',
-    description: 'Restrained deep ruby crimson (#941B26) for both Anushka & Yash, with delicate metallic temple gold ampersand and airy warm pearl ivory canvas.',
+    description: 'Restrained deep ruby crimson (#941B26) for both Anushka & Yash, with delicate metallic temple gold ampersand and 350 GSM luxury warm linen-paper weave canvas.',
     herColor: '#941B26',       // Deep ruby crimson (Anushka in Red)
     himColor: '#941B26',       // Deep ruby crimson (Yash in Red also)
     accentColor: '#D4AF37',    // Delicate metallic gold accent (& ampersand)
-    bgCanvas: '#FAF8F5',       // Airy minimalist warm pearl canvas
+    bgCanvas: '#FAF7F2',       // 350 GSM Luxury Warm Cotton Rag Ivory
     headingColor: '#1F191B',   // Clean high-contrast charcoal
-    cardBg: '#FFFFFF',         // Crisp clean white cards
+    cardBg: '#FCFAF7',         // Warm tactile paper
     borderTone: '#E7DECE',     // Delicate hairline border
   },
   {
@@ -264,9 +264,9 @@ export const getStoredColorTheme = (): string => {
 };
 
 export const getStoredBgTheme = (): string => {
-  if (typeof window === 'undefined') return '#FAF8F5';
+  if (typeof window === 'undefined') return '#FAF7F2';
   const stored = localStorage.getItem('anushkayash_bg_theme');
-  if (!stored) return '#FAF8F5';
+  if (!stored) return '#FAF7F2';
   return stored;
 };
 
@@ -301,7 +301,7 @@ export const applyThemeToDom = (fontId: string, colorId: string, customBg?: stri
   }
 };
 
-export type EventLayoutStyle = 'arch-cards' | 'royal-timeline' | 'day-folio' | 'magazine-horizontal';
+export type EventLayoutStyle = 'editorial-folio' | 'royal-timeline' | 'arch-cards' | 'day-folio' | 'magazine-horizontal';
 
 export interface EventLayoutOption {
   id: EventLayoutStyle;
@@ -313,6 +313,14 @@ export interface EventLayoutOption {
 }
 
 export const EVENT_LAYOUT_OPTIONS: EventLayoutOption[] = [
+  {
+    id: 'editorial-folio',
+    name: 'Couture Editorial Folio (Card-less)',
+    tag: 'High-Fashion & Vogue Standard',
+    badge: 'Recommended',
+    description: 'An architectural, 100% card-less layout with floating ceremony typography, jewel-toned visual fabric swatches, and clear venue markers.',
+    highlight: 'Zero boxy cards, direct paper canvas flow, visual color palette swatches, venue pins.',
+  },
   {
     id: 'royal-timeline',
     name: 'Imperial Timeline Chronicle',
@@ -348,8 +356,8 @@ export const EVENT_LAYOUT_OPTIONS: EventLayoutOption[] = [
 ];
 
 export const getStoredEventLayout = (): EventLayoutStyle => {
-  if (typeof window === 'undefined') return 'royal-timeline';
-  return (localStorage.getItem('anushkayash_event_layout') as EventLayoutStyle) || 'royal-timeline';
+  if (typeof window === 'undefined') return 'editorial-folio';
+  return (localStorage.getItem('anushkayash_event_layout') as EventLayoutStyle) || 'editorial-folio';
 };
 
 export const setStoredEventLayout = (layout: EventLayoutStyle) => {

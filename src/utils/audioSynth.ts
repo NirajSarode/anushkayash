@@ -1,5 +1,5 @@
-// Mast Magan Instrumental Player & Audio Controller
-class MastMaganAudioController {
+// Wedding Background Song Player & Audio Controller
+class WeddingAudioController {
   private audio: HTMLAudioElement | null = null;
   private isPlaying: boolean = false;
   private listeners: Set<(playing: boolean) => void> = new Set();
@@ -9,8 +9,7 @@ class MastMaganAudioController {
     if (this.hasInitialized || typeof window === 'undefined') return;
     this.hasInitialized = true;
     try {
-      // Prioritize m4a for fast mobile loading, fallback to mp3
-      const audio = new Audio('/audio/mast_magan.m4a');
+      const audio = new Audio('/audio/wedding_song.mp3');
       audio.loop = true;
       audio.preload = 'auto';
 
@@ -25,13 +24,6 @@ class MastMaganAudioController {
       audio.addEventListener('ended', () => {
         this.isPlaying = false;
         this.notify();
-      });
-      audio.addEventListener('error', () => {
-        // Fallback to mp3 if m4a fails
-        if (audio.src.endsWith('.m4a')) {
-          audio.src = '/audio/mast_magan.mp3';
-          audio.load();
-        }
       });
 
       this.audio = audio;
@@ -95,5 +87,5 @@ class MastMaganAudioController {
   }
 }
 
-export const audioSynth = new MastMaganAudioController();
+export const audioSynth = new WeddingAudioController();
 

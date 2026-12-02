@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { MistCanvas } from "./components/MistCanvas";
 import { FloatingDecor } from "./components/FloatingDecor";
 import { FloatingAudioButton } from "./components/FloatingAudioButton";
+import { FloatingCrestLogo } from "./components/FloatingCrestLogo";
 import { Hero } from "./components/Hero";
 import { RoyalInvitation } from "./components/RoyalInvitation";
 import { Events } from "./components/Events";
@@ -101,6 +102,7 @@ export const App: React.FC = () => {
       {/* Soft ambient background */}
       <MistCanvas />
       {hasUnveiledCurtain && <FloatingDecor />}
+      {hasUnveiledCurtain && <FloatingCrestLogo />}
 
       {/* Persistent Global Audio Mute/Unmute Control (clickable from everywhere) */}
       <FloatingAudioButton />

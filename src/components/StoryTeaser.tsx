@@ -1,81 +1,153 @@
-import React from 'react';
-import { motion, type Variants } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import React from "react";
+import { motion, type Variants } from "framer-motion";
+import { BotanicalWeaving } from "./BotanicalWeaving";
+import { RotatingCollageGallery } from "./RotatingCollageGallery";
 
 interface StoryTeaserProps {
-  onOpenStory: () => void;
+  onOpenStory?: () => void;
 }
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: 'easeOut' as const } },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.8, ease: "easeOut" as const },
+  },
 };
 
-export const StoryTeaser: React.FC<StoryTeaserProps> = ({ onOpenStory }) => {
+export const StoryTeaser: React.FC<StoryTeaserProps> = () => {
   return (
-    <section className="section-spacing px-4 sm:px-6 lg:px-8 overflow-hidden">
-      <div className="max-w-3xl mx-auto text-center">
+    <section
+      id="two-states-story-teaser"
+      className="relative z-20 min-h-[580px] sm:min-h-[640px] md:min-h-[680px] py-16 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#38050B] border-y border-[#D4AF37]/35 flex items-center justify-center isolate"
+    >
+      {/* ── BACKGROUND: CONSTANTLY ROTATING CIRCULAR MOVEABLE COLLAGE GALLERY ── */}
+      <RotatingCollageGallery opacity={0.65} speed={0.65} />
+
+      {/* Subtle Botanical Flourishes */}
+      <BotanicalWeaving
+        placement="top-right"
+        opacity={0.3}
+        width="clamp(8rem, 24vw, 14rem)"
+        style={{ top: "1rem", right: "-0.5rem" }}
+      />
+      <BotanicalWeaving
+        placement="bottom-left"
+        opacity={0.25}
+        width="clamp(7rem, 20vw, 12rem)"
+        style={{ bottom: "1rem", left: "-0.5rem" }}
+      />
+
+      <div className="max-w-3xl mx-auto text-center relative z-10">
+        {/* ── CREATIVE LAYERED EDITORIAL HEADING ── */}
+        <div className="relative text-center mb-6 sm:mb-10 overflow-visible select-none">
+          {/* Layer 1: Giant Light Devanagari Watermark in Background */}
+          <div
+            aria-hidden="true"
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none whitespace-nowrap z-0 font-marathi font-bold tracking-normal text-[#D4AF37]/[0.10] select-none text-7xl sm:text-9xl md:text-[10rem] lg:text-[12rem] leading-none"
+          >
+            प्रणयगाथा
+          </div>
+
+          {/* Layer 2: Auspicious Kicker */}
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            className="relative z-10 flex items-center justify-center mb-3"
+          >
+            <div className="inline-flex items-center gap-2 bg-[#1A0407]/90 backdrop-blur-md px-3 sm:px-4 py-1.5 rounded-full border border-[#D4AF37]/60 shadow-xs max-w-full">
+              <span className="font-editorial text-[9.5px] sm:text-xs uppercase tracking-[0.12em] sm:tracking-[0.32em] font-bold text-[#E5CF8E]">
+                ॥{" "}
+                <span className="font-marathi tracking-normal font-bold text-[#F3E5AB]">
+                  प्रेम कथा
+                </span>{" "}
+                &middot; OUR SACRED ODYSSEY ॥
+              </span>
+            </div>
+          </motion.div>
+
+          {/* Layer 3: Bold Editorial English Serif in Foreground */}
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            className="relative z-10"
+          >
+            <h2 className="font-editorial text-3xl sm:text-5xl lg:text-6xl text-[#FAF7F2] font-bold tracking-tight leading-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
+              Two States,{" "}
+              <span className="font-editorial text-[#D4AF37]">One Love</span>
+            </h2>
+            <div className="inline-flex items-center justify-center gap-3 mt-2 sm:mt-3">
+              <span className="w-8 sm:w-16 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37]/60 to-[#D4AF37]" />
+              <p className="font-marathi text-xs sm:text-sm tracking-normal uppercase font-bold text-[#F3E5AB] drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">
+                महाराष्ट्र एवं दिल्ली का संगम
+              </p>
+              <span className="w-8 sm:w-16 h-[1px] bg-gradient-to-l from-transparent via-[#D4AF37]/60 to-[#D4AF37]" />
+            </div>
+          </motion.div>
+        </div>
+
         <motion.div
-          initial="hidden" whileInView="show" viewport={{ once: true }}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true }}
           variants={fadeUp}
           className="relative"
         >
-          {/* Breathing glow behind */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[300px] rounded-full animate-breathe pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(212,175,55,0.18) 0%, rgba(142,14,22,0.15) 50%, transparent 70%)' }} />
-
-          <p className="font-serif-custom text-[#8E0E16] text-xs tracking-[0.35em] uppercase mb-4 font-bold relative">
-            Our Journey
-          </p>
-
-          <h2 className="font-royal-custom text-3xl sm:text-5xl font-bold gradient-text-blend mb-6 relative tracking-[0.05em]">
-            Two States, One Story
-          </h2>
-
-          {/* Couple Transparent Figure */}
-          <div className="relative flex justify-center my-6">
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              whileInView={{ scale: 1, opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1, ease: 'easeOut' }}
-              animate={{ y: [0, -8, 0] }}
-              className="relative group cursor-pointer"
-              style={{ transition: 'transform 0.3s ease' }}
-            >
-              <div className="absolute -inset-4 bg-gradient-to-r from-[#D4AF37]/30 via-[#FDE047]/30 to-[#8E0E16]/30 rounded-full blur-2xl opacity-60 group-hover:opacity-90 transition duration-700 animate-pulse pointer-events-none" />
-              <div className="relative w-44 h-48 sm:w-56 sm:h-60 flex items-center justify-center">
-                <img
-                  src="/images/couple_transparent.webp"
-                  alt="Anushka & Yash"
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-contain filter drop-shadow-[0_12px_24px_rgba(46,16,21,0.15)] transform group-hover:scale-105 transition-transform duration-700"
-                />
-              </div>
-            </motion.div>
-          </div>
-
-          <p className="font-serif-custom text-[#342226] text-lg sm:text-xl italic max-w-xl mx-auto mb-8 relative leading-relaxed font-medium">
-            From the bustling heritage lanes of Delhi to the tranquil hillscapes of Maharashtra &mdash; a love story written across two states.
-          </p>
-
           {/* Two states indicators */}
-          <div className="flex justify-center items-center gap-4 sm:gap-8 mb-10 relative">
-            <span className="text-xs sm:text-sm uppercase tracking-[0.2em] font-bold text-[#8E0E16]">Delhi</span>
+          <div className="flex justify-center items-center gap-3 sm:gap-6 my-6 sm:my-8 relative flex-wrap">
+            <span className="text-xs sm:text-sm uppercase tracking-[0.2em] font-bold text-[#FAF7F2] drop-shadow-xs">
+              Delhi
+            </span>
             <span className="text-sm text-[#D4AF37]">&hearts;</span>
-            <span className="text-xs sm:text-sm uppercase tracking-[0.2em] font-normal text-royal-crimson font-royal-custom">#AnushKaYash</span>
+            <span className="inline-flex flex-col items-center gap-1">
+              <span className="text-xs sm:text-sm normal-case tracking-[0.12em] font-bold text-[#F3E5AB] font-royal-custom hashtag-brand leading-tight">
+                #AnushKaYash
+              </span>
+              <span className="text-xs sm:text-sm normal-case tracking-[0.12em] font-bold text-[#E5CF8E] font-royal-custom hashtag-brand leading-tight">
+                #2states
+              </span>
+            </span>
             <span className="text-sm text-[#D4AF37]">&hearts;</span>
-            <span className="text-xs sm:text-sm uppercase tracking-[0.2em] font-bold text-[#9A6C20]">Maharashtra</span>
+            <span className="text-xs sm:text-sm uppercase tracking-[0.2em] font-bold text-[#FAF7F2] drop-shadow-xs">
+              Maharashtra
+            </span>
           </div>
 
-          <button
-            onClick={onOpenStory}
-            className="btn-sheen relative inline-flex items-center gap-3 px-8 py-3.5 rounded-full text-white text-xs uppercase tracking-[0.2em] font-semibold shadow-md hover:shadow-xl hover:scale-105 active:scale-95 transition-all cursor-pointer"
-            style={{ background: 'linear-gradient(135deg, #8E0E16 0%, #C21D27 50%, #D4AF37 100%)' }}
-          >
-            <span>Read Our Full Story</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </button>
+          {/* ── BESPOKE ROYAL WAX SEAL & GOLDEN THREAD CALLOUT (COMING SOON) ── */}
+          <div className="flex flex-col items-center justify-center mt-4 px-2">
+            <div
+              className="relative inline-flex items-center gap-3 sm:gap-6 bg-[#1A0407]/90 backdrop-blur-md px-4 sm:px-5 py-2 sm:py-2.5 rounded-full border border-[#D4AF37]/70 shadow-lg cursor-default select-none max-w-full"
+            >
+              {/* Left Fine Gold Hairline */}
+              <span className="hidden sm:inline-block sm:w-10 h-[1px] bg-gradient-to-r from-transparent to-[#D4AF37]/80" />
+
+              {/* 3D Molten Wax Seal Stamp */}
+              <div className="cta-wax-seal-stamp shadow-md">
+                <span className="font-marathi text-xs font-bold text-amber-200 select-none tracking-normal drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
+                  ॥ कथा ॥
+                </span>
+              </div>
+
+              {/* Typography Colophon */}
+              <div className="flex flex-col items-start text-left">
+                <span className="font-marathi text-[11px] font-bold text-[#D4AF37] tracking-normal flex items-center gap-1.5">
+                  <span>प्रणयगाथा &middot; शीघ्र ही</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#E5CF8E]" />
+                </span>
+                <span className="font-editorial text-sm sm:text-base uppercase tracking-[0.16em] sm:tracking-[0.26em] font-bold text-[#FAF7F2]">
+                  COMING SOON
+                </span>
+              </div>
+
+              {/* Right Fine Gold Hairline */}
+              <span className="hidden sm:inline-block sm:w-10 h-[1px] bg-gradient-to-l from-transparent to-[#D4AF37]/80" />
+            </div>
+          </div>
         </motion.div>
       </div>
     </section>

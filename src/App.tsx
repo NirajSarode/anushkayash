@@ -104,8 +104,8 @@ export const App: React.FC = () => {
       {hasUnveiledCurtain && <FloatingDecor />}
       {hasUnveiledCurtain && <FloatingCrestLogo />}
 
-      {/* Persistent Global Audio Mute/Unmute Control (clickable from everywhere) */}
-      <FloatingAudioButton />
+      {/* Persistent Global Audio Mute/Unmute Control (hidden on landing curtain) */}
+      {hasUnveiledCurtain && <FloatingAudioButton />}
 
       <main className="relative z-10">
         <Hero

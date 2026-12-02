@@ -112,6 +112,10 @@ class WeddingAudioController {
           cleanup();
           return;
         }
+        // On touch screens, let touchend/click unlock audio (iOS Safari blocks pointerdown/touchstart)
+        if (e.type === 'pointerdown' && (e as PointerEvent).pointerType !== 'mouse') {
+          return;
+        }
         const target = e.target as HTMLElement | null;
         if (target?.closest?.('[data-audio-toggle="true"]')) {
           return;

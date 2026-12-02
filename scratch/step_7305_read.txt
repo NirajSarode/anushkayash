@@ -1,0 +1,44 @@
+Created At: 2026-11-06T13:30:14+05:30
+Completed At: 2026-11-06T13:30:14+05:30
+Showing lines 6890-6930 of 7994
+6890:       </div>
+6891: <div id="view-blessings" class="mockup-view hidden paper-canvas text-neutral-900 rounded-3xl overflow-hidden shadow-2xl border border-amber-500/20 my-6">
+6892:         
+6893:         <!-- Header Banner -->
+6894:         <div class="relative bg-gradient-to-b from-[#FAF7F2] via-[#FFFDF9] to-[#F5ECE0] text-[#1F191B] p-8 sm:p-12 border-b border-[#D4AF37]/40 text-center overflow-hidden">
+6895:           <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#8E0E16]/10 border border-[#8E0E16]/30 mb-3 text-xs uppercase tracking-[0.24em] text-[#8E0E16] font-bold">
+6896:             <span>✦</span> ROYAL GUESTBOOK GALLERY &middot; 100% CARD-LESS COUTURE ARCHITECTURES <span>✦</span>
+6897:           </div>
+6898:           <h2 class="font-cormorant text-3xl sm:text-5xl text-[#1F191B] font-bold tracking-tight">
+6899:             Blessings &amp; <span class="italic text-[#8E0E16]">Heartfelt Wishes</span>
+6900:           </h2>
+6901:           <p class="font-cormorant text-sm sm:text-base text-[#705851] italic max-w-2xl mx-auto mt-2">
+6902:             Strictly zero rectangular card boxes &bull; Raw silk broadsheet editorial typography, golden zari threads, warm candlelight reflections, and celestial wish canopies.
+6903:           </p>
+6904: 
+6905:           <!-- Blessings Option Tab Selector -->
+6906:           <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mt-8">
+6907:             <button onclick="switchBlessingsOption('broadsheet')" id="bless-tab-broadsheet" class="bless-tab-btn active px-4 py-2 rounded-xl text-xs font-bold tracking-wider transition-all bg-[#8E0E16] text-[#FFFDF9] shadow-md">
+6908:               ✦ 1. Sabyasachi Broadsheet
+6909:             </button>
+6910:             <button onclick="switchBlessingsOption('monolith')" id="bless-tab-monolith" class="bless-tab-btn px-4 py-2 rounded-xl text-xs font-semibold tracking-wider transition-all bg-white/80 border border-[#D4AF37]/40 text-[#705851] hover:text-[#8E0E16] hover:border-[#8E0E16]/50">
+6911:               ✦ 2. Two-States Monolith
+6912:             </button>
+6913:             <button onclick="switchBlessingsOption('diya')" id="bless-tab-diya" class="bless-tab-btn px-4 py-2 rounded-xl text-xs font-semibold tracking-wider transition-all bg-white/80 border border-[#D4AF37]/40 text-[#705851] hover:text-[#8E0E16] hover:border-[#8E0E16]/50">
+6914:               ✦ 3. Warm Candlelight Floating Diyas
+6915:             </button>
+6916:             <button onclick="switchBlessingsOption('kalpavriksha')" id="bless-tab-kalpavriksha" class="bless-tab-btn px-4 py-2 rounded-xl text-xs font-semibold tracking-wider transition-all bg-white/80 border border-[#D4AF37]/40 text-[#705851] hover:text-[#8E0E16] hover:border-[#8E0E16]/50">
+6917:               ✦ 4. Sacred Kalpavriksha Canopy
+6918:             </button>
+6919:             <button onclick="switchBlessingsOption('all-bless')" id="bless-tab-all-bless" class="bless-tab-btn px-4 py-2 rounded-xl text-xs font-semibold tracking-wider transition-all bg-white/80 border border-[#D4AF37]/40 text-[#705851] hover:text-[#8E0E16] hover:border-[#8E0E16]/50">
+6920:               View All 4 Card-less Visions
+6921:             </button>
+6922:           </div>
+6923:         </div>
+6924: 
+6925:         <!-- ═══════════════════════════════════════════════════════════════════
+6926:              PANEL 1: THE SABYASACHI HAUTE COUTURE BROADSHEET (OPTION 1)
+6927:              ═══════════════════════════════════════════════════════════════════ -->
+6928:         <div id="bless-panel-broadsheet" class="bless-concept-panel p-6 sm:p-14 space-y-12 bg-[#FAF7F2]">
+6929:           <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#D4AF37]/35 gap-4">
+6930:             <div>

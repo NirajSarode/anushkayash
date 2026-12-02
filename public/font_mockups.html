@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Royal Farman — Couple Typography Visual Mockups</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;600;700&family=Prata&family=Rozha+One&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'Atavian';
+      src: url('/fonts/Atavian-REGULAR.otf') format('opentype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    .font-prata { font-family: 'Prata', serif; }
+    .font-atavian { font-family: 'Atavian', 'Bodoni Moda', serif; }
+    .font-cinzel { font-family: 'Cinzel', serif; }
+    .font-cormorant { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-script { font-family: 'Great Vibes', cursive; }
+    .font-sans-ui { font-family: 'Plus Jakarta Sans', sans-serif; }
+    
+    .parchment-texture {
+      background: linear-gradient(to bottom, #FAF7F2 0%, #FAF5EE 50%, #F5ECE0 100%);
+    }
+    .deckle-border {
+      box-shadow: inset 0 0 30px rgba(197, 143, 100, 0.25), 0 10px 30px rgba(46, 16, 21, 0.12);
+    }
+  </style>
+</head>
+<body class="bg-[#1A1215] text-[#FAF7F2] font-sans-ui antialiased p-4 sm:p-8 min-h-screen">
+  <div class="max-w-5xl mx-auto space-y-8">
+
+    <!-- Header -->
+    <div class="text-center space-y-2 py-4 border-b border-[#D4AF37]/30">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#8E0E16]/40 border border-[#D4AF37]/40 text-xs uppercase tracking-[0.24em] text-[#D4AF37] font-semibold">
+        <span>❖</span> ROYAL FARMAN &middot; TYPOGRAPHY STUDIO <span>❖</span>
+      </div>
+      <h1 class="font-prata text-3xl sm:text-4xl text-[#FFFDF9] font-bold tracking-tight">
+        Visual Font Mockups for &ldquo;ANUSHKA &amp; YASH&rdquo;
+      </h1>
+      <p class="text-sm text-[#D5C2B4] max-w-2xl mx-auto">
+        Compare the 4 bespoke typography options for the Royal Farman deckle parchment. Click "Equip on Live Site" on any option to apply it instantly to the Farman.
+      </p>
+    </div>
+
+    <!-- 4 Side-by-Side Visual Mockups -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <!-- OPTION 1: ROZHA ONE REGAL (ACTIVE) -->
+      <div class="rounded-2xl border-2 border-[#D4AF37] overflow-hidden bg-[#24171A] shadow-xl flex flex-col justify-between transition-all hover:scale-[1.01]">
+        <div class="p-4 bg-[#8E0E16]/30 border-b border-[#D4AF37]/40 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-[#8E0E16] text-[#FFFDF9] tracking-wider">
+              Option 1 &bull; Active Choice
+            </span>
+            <span class="text-xs text-[#D4AF37] font-semibold font-mono">Rozha One</span>
+          </div>
+          <span id="badge-rozha" class="text-[11px] text-emerald-400 font-semibold bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-500/40">
+            ✓ Active on Site
+          </span>
+        </div>
+
+        <!-- Parchment Canvas Preview -->
+        <div class="parchment-texture deckle-border m-4 p-8 sm:p-10 rounded-xl border border-[#D4AF37]/50 text-center space-y-3 relative overflow-hidden">
+          <span class="text-[10px] uppercase tracking-[0.3em] font-bold text-[#8E0E16] block">
+            ॥ श्री गणेशाय नमः ॥
+          </span>
+          <div class="my-2 select-none">
+            <h2 class="text-3xl sm:text-5xl font-bold tracking-[0.05em] leading-tight" style="font-family: 'Rozha One', serif;">
+              <span class="text-[#8E0E16]">ANUSHKA</span>
+              <span class="font-script text-4xl sm:text-6xl text-[#D4AF37] mx-2 font-normal">&amp;</span>
+              <span class="text-[#8E0E16]">YASH</span>
+            </h2>
+          </div>
+          <div class="inline-flex items-center gap-2 text-[11px] font-semibold text-[#9A6C20]">
+            <span>#AnushKaYash</span>
+            <span>&bull;</span>
+            <span class="text-[#8E0E16]">#2states</span>
+          </div>
+        </div>
+
+        <div class="p-4 pt-1 space-y-3 text-xs text-[#E5D7CE]">
+          <p><strong class="text-[#D4AF37]">Typeface:</strong> Rozha One (Majestic Indian Heritage Display Serif) + Script Ampersand</p>
+          <p><strong class="text-[#D4AF37]">Character:</strong> Heavy vertical stems with delicate horizontal strokes. Delivers an authentic, high-impact royal Darbar wedding farman feel.</p>
+          <button onclick="equipFont('rozha')" class="w-full py-2.5 rounded-xl font-bold uppercase tracking-wider text-xs bg-[#8E0E16] text-white hover:bg-[#A3121B] transition-all cursor-pointer shadow">
+            Equip Option 1: Rozha One
+          </button>
+        </div>
+      </div>
+
+      <!-- OPTION 2: PRATA ROYAL CUSTOM -->
+      <div class="rounded-2xl border border-[#D4AF37]/50 overflow-hidden bg-[#24171A] shadow-xl flex flex-col justify-between transition-all hover:scale-[1.01] hover:border-[#D4AF37]">
+        <div class="p-4 bg-white/5 border-b border-[#D4AF37]/30 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-[#D4AF37]/20 text-[#D4AF37] tracking-wider">
+              Option 2
+            </span>
+            <span class="text-xs text-[#D5C2B4] font-semibold font-mono">Prata Imperial</span>
+          </div>
+          <span class="text-[11px] text-[#D5C2B4]">
+            Alternative
+          </span>
+        </div>
+
+        <!-- Parchment Canvas Preview -->
+        <div class="parchment-texture deckle-border m-4 p-8 sm:p-10 rounded-xl border border-[#D4AF37]/50 text-center space-y-3 relative overflow-hidden">
+          <span class="text-[10px] uppercase tracking-[0.3em] font-bold text-[#8E0E16] block">
+            ॥ श्री गणेशाय नमः ॥
+          </span>
+          <div class="my-2 select-none">
+            <h2 class="font-prata text-3xl sm:text-5xl font-bold tracking-[0.08em] leading-tight">
+              <span class="text-[#8E0E16]">ANUSHKA</span>
+              <span class="font-script text-4xl sm:text-6xl text-[#D4AF37] mx-2 font-normal">&amp;</span>
+              <span class="text-[#8E0E16]">YASH</span>
+            </h2>
+          </div>
+          <div class="inline-flex items-center gap-2 text-[11px] font-semibold text-[#9A6C20]">
+            <span>#AnushKaYash</span>
+            <span>&bull;</span>
+            <span class="text-[#8E0E16]">#2states</span>
+          </div>
+        </div>
+
+        <div class="p-4 pt-1 space-y-3 text-xs text-[#E5D7CE]">
+          <p><strong class="text-[#D4AF37]">Typeface:</strong> Prata (High-Contrast Didone Serif) + Great Vibes Script Ampersand</p>
+          <p><strong class="text-[#D4AF37]">Character:</strong> Majestic teardrop terminals, hairline crossbars, razor-sharp editorial contrast.</p>
+          <button onclick="equipFont('prata')" class="w-full py-2.5 rounded-xl font-bold uppercase tracking-wider text-xs bg-[#D4AF37]/20 hover:bg-[#8E0E16] text-[#FFFDF9] border border-[#D4AF37]/40 hover:border-transparent transition-all cursor-pointer">
+            Equip Option 2: Prata
+          </button>
+        </div>
+      </div>
+
+      <!-- OPTION 2: ATAVIAN IMPERIAL -->
+      <div class="rounded-2xl border border-[#D4AF37]/50 overflow-hidden bg-[#24171A] shadow-xl flex flex-col justify-between transition-all hover:scale-[1.01] hover:border-[#D4AF37]">
+        <div class="p-4 bg-white/5 border-b border-[#D4AF37]/30 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-[#D4AF37]/20 text-[#D4AF37] tracking-wider">
+              Option 2
+            </span>
+            <span class="text-xs text-[#D5C2B4] font-semibold font-mono">Atavian Brand</span>
+          </div>
+          <span class="text-[11px] text-[#D4AF37] font-semibold">
+            Hero Brand Match
+          </span>
+        </div>
+
+        <!-- Parchment Canvas Preview -->
+        <div class="parchment-texture deckle-border m-4 p-8 sm:p-10 rounded-xl border border-[#D4AF37]/50 text-center space-y-3 relative overflow-hidden">
+          <span class="text-[10px] uppercase tracking-[0.3em] font-bold text-[#8E0E16] block">
+            ॥ श्री गणेशाय नमः ॥
+          </span>
+          <div class="my-2 select-none">
+            <h2 class="font-atavian text-3xl sm:text-5xl font-bold tracking-[0.06em] leading-tight">
+              <span class="text-[#8E0E16]">ANUSHKA</span>
+              <span class="font-script text-4xl sm:text-6xl text-[#D4AF37] mx-2 font-normal">&amp;</span>
+              <span class="text-[#8E0E16]">YASH</span>
+            </h2>
+          </div>
+          <div class="inline-flex items-center gap-2 text-[11px] font-semibold text-[#9A6C20]">
+            <span>#AnushKaYash</span>
+            <span>&bull;</span>
+            <span class="text-[#8E0E16]">#2states</span>
+          </div>
+        </div>
+
+        <div class="p-4 pt-1 space-y-3 text-xs text-[#E5D7CE]">
+          <p><strong class="text-[#D4AF37]">Typeface:</strong> Atavian (Bespoke AnushKaYash Wedding Font) + Great Vibes Script</p>
+          <p><strong class="text-[#D4AF37]">Character:</strong> Exact 1:1 match with the Landing Page curtain, Hero veil reveal, and official wedding crest. Sturdy, confident, and distinctive.</p>
+          <button onclick="equipFont('atavian')" class="w-full py-2.5 rounded-xl font-bold uppercase tracking-wider text-xs bg-[#D4AF37]/20 hover:bg-[#8E0E16] text-[#FFFDF9] border border-[#D4AF37]/40 hover:border-transparent transition-all cursor-pointer">
+            Equip Option 2: Atavian
+          </button>
+        </div>
+      </div>
+
+      <!-- OPTION 3: CINZEL ROMAN -->
+      <div class="rounded-2xl border border-[#D4AF37]/50 overflow-hidden bg-[#24171A] shadow-xl flex flex-col justify-between transition-all hover:scale-[1.01] hover:border-[#D4AF37]">
+        <div class="p-4 bg-white/5 border-b border-[#D4AF37]/30 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-[#D4AF37]/20 text-[#D4AF37] tracking-wider">
+              Option 3
+            </span>
+            <span class="text-xs text-[#D5C2B4] font-semibold font-mono">Cinzel Engraved</span>
+          </div>
+          <span class="text-[11px] text-[#D5C2B4]">
+            Imperial Inscription
+          </span>
+        </div>
+
+        <!-- Parchment Canvas Preview -->
+        <div class="parchment-texture deckle-border m-4 p-8 sm:p-10 rounded-xl border border-[#D4AF37]/50 text-center space-y-3 relative overflow-hidden">
+          <span class="text-[10px] uppercase tracking-[0.3em] font-bold text-[#8E0E16] block">
+            ॥ श्री गणेशाय नमः ॥
+          </span>
+          <div class="my-2 select-none">
+            <h2 class="font-cinzel text-3xl sm:text-5xl font-bold tracking-[0.14em] leading-tight">
+              <span class="text-[#8E0E16]">ANUSHKA</span>
+              <span class="font-script text-4xl sm:text-6xl text-[#D4AF37] mx-2 font-normal">&amp;</span>
+              <span class="text-[#8E0E16]">YASH</span>
+            </h2>
+          </div>
+          <div class="inline-flex items-center gap-2 text-[11px] font-semibold text-[#9A6C20]">
+            <span>#AnushKaYash</span>
+            <span>&bull;</span>
+            <span class="text-[#8E0E16]">#2states</span>
+          </div>
+        </div>
+
+        <div class="p-4 pt-1 space-y-3 text-xs text-[#E5D7CE]">
+          <p><strong class="text-[#D4AF37]">Typeface:</strong> Cinzel (Roman Imperial Chiseled Capitals) + Script Ampersand</p>
+          <p><strong class="text-[#D4AF37]">Character:</strong> Classical stone-cut Roman proportions with expansive letterspacing. Dignified, formal, and architectural.</p>
+          <button onclick="equipFont('cinzel')" class="w-full py-2.5 rounded-xl font-bold uppercase tracking-wider text-xs bg-[#D4AF37]/20 hover:bg-[#8E0E16] text-[#FFFDF9] border border-[#D4AF37]/40 hover:border-transparent transition-all cursor-pointer">
+            Equip Option 3: Cinzel
+          </button>
+        </div>
+      </div>
+
+      <!-- OPTION 4: CORMORANT GARAMOND -->
+      <div class="rounded-2xl border border-[#D4AF37]/50 overflow-hidden bg-[#24171A] shadow-xl flex flex-col justify-between transition-all hover:scale-[1.01] hover:border-[#D4AF37]">
+        <div class="p-4 bg-white/5 border-b border-[#D4AF37]/30 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-[#D4AF37]/20 text-[#D4AF37] tracking-wider">
+              Option 4
+            </span>
+            <span class="text-xs text-[#D5C2B4] font-semibold font-mono">Cormorant Garamond</span>
+          </div>
+          <span class="text-[11px] text-[#D5C2B4]">
+            Literary Soft
+          </span>
+        </div>
+
+        <!-- Parchment Canvas Preview -->
+        <div class="parchment-texture deckle-border m-4 p-8 sm:p-10 rounded-xl border border-[#D4AF37]/50 text-center space-y-3 relative overflow-hidden">
+          <span class="text-[10px] uppercase tracking-[0.3em] font-bold text-[#8E0E16] block">
+            ॥ श्री गणेशाय नमः ॥
+          </span>
+          <div class="my-2 select-none">
+            <h2 class="font-cormorant text-3xl sm:text-5xl font-bold tracking-[0.10em] leading-tight">
+              <span class="text-[#8E0E16]">ANUSHKA</span>
+              <span class="font-cormorant italic text-3xl sm:text-5xl text-[#D4AF37] mx-2 font-semibold">&amp;</span>
+              <span class="text-[#8E0E16]">YASH</span>
+            </h2>
+          </div>
+          <div class="inline-flex items-center gap-2 text-[11px] font-semibold text-[#9A6C20]">
+            <span>#AnushKaYash</span>
+            <span>&bull;</span>
+            <span class="text-[#8E0E16]">#2states</span>
+          </div>
+        </div>
+
+        <div class="p-4 pt-1 space-y-3 text-xs text-[#E5D7CE]">
+          <p><strong class="text-[#D4AF37]">Typeface:</strong> Cormorant Garamond 700 Bold + Cormorant Italic Ampersand</p>
+          <p><strong class="text-[#D4AF37]">Character:</strong> Subtle Renaissance proportions, organic calligraphic serifs, and understated traditional book elegance.</p>
+          <button onclick="equipFont('cormorant')" class="w-full py-2.5 rounded-xl font-bold uppercase tracking-wider text-xs bg-[#D4AF37]/20 hover:bg-[#8E0E16] text-[#FFFDF9] border border-[#D4AF37]/40 hover:border-transparent transition-all cursor-pointer">
+            Equip Option 4: Cormorant
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Live Interactive Switcher Card -->
+    <div class="p-6 rounded-2xl bg-[#24171A] border border-[#D4AF37]/50 shadow-xl text-center space-y-4">
+      <h3 class="font-prata text-xl text-[#FFFDF9] font-bold">
+        Interactive Live Preview (Test in Real-Time)
+      </h3>
+      <p class="text-xs text-[#D5C2B4]">
+        Click any font below to inspect the live typography simulation instantly:
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+        <button onclick="setPreviewFont('font-prata', 'font-script')" class="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-[#8E0E16] text-white hover:bg-[#A3121B] transition-all cursor-pointer shadow">
+          1. Prata + Script &amp;
+        </button>
+        <button onclick="setPreviewFont('font-atavian', 'font-script')" class="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-white/10 hover:bg-[#8E0E16] text-white transition-all cursor-pointer border border-[#D4AF37]/40">
+          2. Atavian Brand
+        </button>
+        <button onclick="setPreviewFont('font-cinzel', 'font-script')" class="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-white/10 hover:bg-[#8E0E16] text-white transition-all cursor-pointer border border-[#D4AF37]/40">
+          3. Cinzel Roman
+        </button>
+        <button onclick="setPreviewFont('font-cormorant', 'font-cormorant italic')" class="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-white/10 hover:bg-[#8E0E16] text-white transition-all cursor-pointer border border-[#D4AF37]/40">
+          4. Cormorant Garamond
+        </button>
+      </div>
+
+      <!-- Live Stage Simulator -->
+      <div id="interactive-stage" class="parchment-texture deckle-border max-w-2xl mx-auto p-8 sm:p-12 rounded-2xl border-2 border-[#D4AF37] text-center space-y-3 transition-all">
+        <span class="text-xs uppercase tracking-[0.3em] font-bold text-[#8E0E16] block font-marathi">
+          ॥ श्री गणेशाय नमः ॥
+        </span>
+        <h2 id="stage-names" class="font-prata text-3xl sm:text-5xl lg:text-6xl font-bold tracking-[0.08em] leading-tight">
+          <span class="text-[#8E0E16]">ANUSHKA</span>
+          <span id="stage-amp" class="font-script text-4xl sm:text-6xl lg:text-7xl text-[#D4AF37] mx-2 font-normal">&amp;</span>
+          <span class="text-[#8E0E16]">YASH</span>
+        </h2>
+        <p class="text-xs italic text-[#705851] pt-2">
+          &ldquo;With the auspicious blessings of our elders and the almighty, the families cordially request the honour of your presence...&rdquo;
+        </p>
+      </div>
+
+      <div class="pt-2">
+        <a href="/" target="_blank" class="inline-flex items-center gap-2 text-xs text-[#D4AF37] hover:underline font-semibold">
+          <span>&larr; Return to Live Website</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function setPreviewFont(nameFontClass, ampFontClass) {
+      const namesEl = document.getElementById('stage-names');
+      const ampEl = document.getElementById('stage-amp');
+      
+      namesEl.className = nameFontClass + ' text-3xl sm:text-5xl lg:text-6xl font-bold tracking-[0.08em] leading-tight';
+      ampEl.className = ampFontClass + ' text-4xl sm:text-6xl lg:text-7xl text-[#D4AF37] mx-2 font-normal';
+    }
+
+    function equipFont(fontKey) {
+      try {
+        localStorage.setItem('farman_couple_font', fontKey);
+        window.dispatchEvent(new Event('storage'));
+        alert('✓ Equipped font "' + fontKey + '" for the Royal Farman on the live site!');
+      } catch (e) {
+        alert('Font updated: ' + fontKey);
+      }
+    }
+  </script>
+</body>
+</html>

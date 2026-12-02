@@ -1,0 +1,260 @@
+with open('public/mockups.html', 'r', encoding='utf-8') as f:
+    content = f.read()
+
+# 1. Update Option 1 preview canvas in View 8 to include the dainty reddish and goldish flower petal accents
+old_canvas_block = '''            <!-- Royal Crest Watermark Motif -->
+            <div class="absolute top-6 inset-x-0 flex flex-col items-center justify-center pointer-events-none opacity-30">
+              <svg class="w-20 h-20 text-[#C59A46]" viewBox="0 0 100 100" fill="none" stroke="currentColor">
+                <circle cx="50" cy="50" r="44" stroke-width="0.8" stroke-dasharray="3 2" />
+                <circle cx="50" cy="50" r="40" stroke-width="0.6" />
+                <path d="M50 16 L50 24 M30 38 Q50 22 70 38 Q50 32 30 38 Z" stroke-width="0.9" fill="currentColor" fillOpacity="0.12" />
+                <path d="M50 20 L48 24 L52 24 Z" fill="currentColor" />
+              </svg>
+              <span class="font-devanagari text-[11px] tracking-[0.2em] text-[#9A6C20] font-bold mt-[-8px]">॥ श्रीः ॥</span>
+            </div>'''
+
+new_canvas_block = '''            <!-- Royal Crest Watermark Motif -->
+            <div class="absolute top-6 inset-x-0 flex flex-col items-center justify-center pointer-events-none opacity-30">
+              <svg class="w-20 h-20 text-[#C59A46]" viewBox="0 0 100 100" fill="none" stroke="currentColor">
+                <circle cx="50" cy="50" r="44" stroke-width="0.8" stroke-dasharray="3 2" />
+                <circle cx="50" cy="50" r="40" stroke-width="0.6" />
+                <path d="M50 16 L50 24 M30 38 Q50 22 70 38 Q50 32 30 38 Z" stroke-width="0.9" fill="currentColor" fillOpacity="0.12" />
+                <path d="M50 20 L48 24 L52 24 Z" fill="currentColor" />
+              </svg>
+              <span class="font-devanagari text-[11px] tracking-[0.2em] text-[#9A6C20] font-bold mt-[-8px]">॥ श्रीः ॥</span>
+            </div>
+
+            <!-- Dainty Reddish & Goldish Petal Accents Floating around Family -->
+            <div class="absolute top-8 left-12 pointer-events-none z-20 select-none animate-bounce" style="animation-duration: 6s;">
+              <svg class="w-4 h-4 drop-shadow-[0_2px_4px_rgba(155,17,30,0.35)]" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2 Q19 7 19 15 Q12 22 12 22 Q12 22 5 15 Q5 7 12 2 Z" fill="#C1121F" />
+                <path d="M12 4 Q12.8 11 12 18" stroke="#D4AF37" stroke-width="0.7" stroke-opacity="0.7" />
+              </svg>
+            </div>
+            <div class="absolute top-10 right-16 pointer-events-none z-20 select-none animate-bounce" style="animation-duration: 7s;">
+              <svg class="w-3.5 h-3.5 drop-shadow-[0_2px_4px_rgba(212,175,55,0.4)]" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2 Q18 6 18 14 Q12 21 12 21 Q12 21 6 14 Q6 6 12 2 Z" fill="#E5B842" />
+                <path d="M12 4 Q12.6 10 12 17" stroke="#FFF" stroke-width="0.6" stroke-opacity="0.8" />
+              </svg>
+            </div>
+            <div class="absolute bottom-16 left-16 pointer-events-none z-20 select-none animate-bounce" style="animation-duration: 5.5s;">
+              <svg class="w-3.5 h-3.5 drop-shadow-[0_2px_4px_rgba(212,175,55,0.35)]" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2 Q18 6 18 14 Q12 21 12 21 Q12 21 6 14 Q6 6 12 2 Z" fill="#D4AF37" />
+              </svg>
+            </div>
+            <div class="absolute bottom-20 right-14 pointer-events-none z-20 select-none animate-bounce" style="animation-duration: 6.5s;">
+              <svg class="w-4 h-4 drop-shadow-[0_2px_4px_rgba(155,17,30,0.35)]" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2 Q19 7 19 15 Q12 22 12 22 Q12 22 5 15 Q5 7 12 2 Z" fill="#A81827" />
+                <circle cx="12" cy="7" r="1.5" fill="#FFE066" />
+              </svg>
+            </div>'''
+
+if old_canvas_block in content:
+    content = content.replace(old_canvas_block, new_canvas_block, 1)
+    print("Option 1 canvas updated with dainty petals!")
+else:
+    print("Warning: old_canvas_block not found in mockups.html")
+
+# 2. Add full ambient falling petals canvas script to mockups.html before </body>
+petal_canvas_html = '''
+  <!-- Ambient Falling Reddish & Goldish Petals Overlay -->
+  <canvas id="mockup-petal-canvas" class="pointer-events-none fixed inset-0 z-50 will-change-transform" style="width: 100vw; height: 100vh;"></canvas>
+  <script>
+    (function initMockupPetals() {
+      const canvas = document.getElementById('mockup-petal-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const count = window.innerWidth < 768 ? 20 : 36;
+      const particles = [];
+
+      function createPetal(randomY = true) {
+        const types = ['red', 'red', 'gold', 'gold', 'bicolor', 'sparkle'];
+        const type = types[Math.floor(Math.random() * types.length)];
+        const size = type === 'red' || type === 'bicolor'
+          ? Math.random() * 3.5 + 3.5 // 3.5px to 7px (small & delicate)
+          : type === 'gold'
+          ? Math.random() * 3 + 3     // 3px to 6px
+          : Math.random() * 2.5 + 2;  // 2px to 4.5px sparkle
+
+        const opacity = Math.random() * 0.35 + 0.35;
+
+        return {
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : -15,
+          size,
+          speedY: Math.random() * 0.5 + 0.3,
+          speedX: Math.random() * 0.25 - 0.12,
+          swayOffset: Math.random() * Math.PI * 2,
+          swaySpeed: Math.random() * 0.015 + 0.008,
+          swayDist: Math.random() * 18 + 10,
+          rotation: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.02,
+          flip: Math.random() * Math.PI,
+          flipSpeed: Math.random() * 0.018 + 0.008,
+          opacity,
+          type
+        };
+      }
+
+      for (let i = 0; i < count; i++) {
+        particles.push(createPetal(true));
+      }
+
+      function drawRed(p) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation);
+        ctx.scale(Math.cos(p.flip), 1);
+        ctx.globalAlpha = p.opacity;
+
+        const grad = ctx.createLinearGradient(0, -p.size, 0, p.size);
+        grad.addColorStop(0, '#E63946');
+        grad.addColorStop(0.4, '#C1121F');
+        grad.addColorStop(1, '#50050B');
+        ctx.fillStyle = grad;
+
+        ctx.beginPath();
+        ctx.moveTo(0, -p.size);
+        ctx.bezierCurveTo(p.size * 0.85, -p.size * 0.6, p.size * 0.9, p.size * 0.6, 0, p.size);
+        ctx.bezierCurveTo(-p.size * 0.9, p.size * 0.6, -p.size * 0.85, -p.size * 0.6, 0, -p.size);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.4)';
+        ctx.lineWidth = 0.5;
+        ctx.beginPath();
+        ctx.moveTo(0, -p.size * 0.7);
+        ctx.quadraticCurveTo(p.size * 0.1, 0, 0, p.size * 0.75);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function drawGold(p) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation);
+        ctx.scale(Math.cos(p.flip), 1);
+        ctx.globalAlpha = p.opacity;
+
+        const grad = ctx.createLinearGradient(0, -p.size, 0, p.size);
+        grad.addColorStop(0, '#FFF4B8');
+        grad.addColorStop(0.4, '#E5B842');
+        grad.addColorStop(1, '#8F6826');
+        ctx.fillStyle = grad;
+
+        ctx.beginPath();
+        ctx.moveTo(0, -p.size);
+        ctx.bezierCurveTo(p.size * 0.8, -p.size * 0.55, p.size * 0.85, p.size * 0.55, 0, p.size);
+        ctx.bezierCurveTo(-p.size * 0.85, p.size * 0.55, -p.size * 0.8, -p.size * 0.55, 0, -p.size);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+        ctx.lineWidth = 0.5;
+        ctx.beginPath();
+        ctx.moveTo(0, -p.size * 0.7);
+        ctx.quadraticCurveTo(p.size * 0.08, 0, 0, p.size * 0.7);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function drawBicolor(p) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation);
+        ctx.scale(Math.cos(p.flip), 1);
+        ctx.globalAlpha = p.opacity;
+
+        const grad = ctx.createRadialGradient(0, -p.size * 0.3, 0, 0, 0, p.size);
+        grad.addColorStop(0, '#FFD700');
+        grad.addColorStop(0.38, '#D62828');
+        grad.addColorStop(1, '#560309');
+        ctx.fillStyle = grad;
+
+        ctx.beginPath();
+        ctx.moveTo(0, -p.size);
+        ctx.bezierCurveTo(p.size * 0.85, -p.size * 0.6, p.size * 0.9, p.size * 0.6, 0, p.size);
+        ctx.bezierCurveTo(-p.size * 0.9, p.size * 0.6, -p.size * 0.85, -p.size * 0.6, 0, -p.size);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function drawSparkle(p) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation);
+        ctx.globalAlpha = p.opacity * 0.8;
+
+        const s = p.size;
+        ctx.fillStyle = '#FDE047';
+        ctx.beginPath();
+        ctx.moveTo(0, -s);
+        ctx.quadraticCurveTo(0, 0, s, 0);
+        ctx.quadraticCurveTo(0, 0, 0, s);
+        ctx.quadraticCurveTo(0, 0, -s, 0);
+        ctx.quadraticCurveTo(0, 0, 0, -s);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function loop() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.swayOffset += p.swaySpeed;
+          const swayX = Math.sin(p.swayOffset) * p.swayDist;
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.rotation += p.rotSpeed;
+          p.flip += p.flipSpeed;
+
+          const rx = p.x + swayX * 0.15;
+          const tx = p.x;
+          p.x = rx;
+
+          if (p.type === 'red') drawRed(p);
+          else if (p.type === 'gold') drawGold(p);
+          else if (p.type === 'bicolor') drawBicolor(p);
+          else drawSparkle(p);
+
+          p.x = tx;
+
+          if (p.y > height + 20) {
+            particles[i] = createPetal(false);
+          }
+          if (p.x > width + 20) p.x = -15;
+          if (p.x < -20) p.x = width + 15;
+        }
+        requestAnimationFrame(loop);
+      }
+      loop();
+    })();
+  </script>
+'''
+
+if '</body>' in content:
+    content = content.replace('</body>', petal_canvas_html + '\n</body>', 1)
+    print("Ambient falling petal canvas added before </body>!")
+else:
+    print("Warning: </body> not found in mockups.html")
+
+with open('public/mockups.html', 'w', encoding='utf-8') as f:
+    f.write(content)
+
+print("Saved public/mockups.html successfully!")

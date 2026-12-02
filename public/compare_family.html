@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Family Image & Backdrop Comparison</title>
+  <style>
+    body {
+      background: #FAF7F2;
+      color: #2B1B17;
+      font-family: system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 2rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      gap: 2rem;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid #E5D5C5;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+    .preview-box {
+      position: relative;
+      background: #FAF7F2;
+      border: 1px dashed #D4AF37;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 320px;
+      margin-top: 1rem;
+    }
+    .center-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background: red;
+      z-index: 50;
+      pointer-events: none;
+    }
+    .center-line::after {
+      content: '50% Center';
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      background: rgba(255,0,0,0.8);
+      color: white;
+      font-size: 10px;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    .banner {
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #9A6C20;
+      font-weight: bold;
+    }
+    .banner-divider {
+      width: 2rem;
+      height: 1px;
+      background: rgba(212, 175, 55, 0.6);
+    }
+  </style>
+</head>
+<body>
+  <h1 style="text-align: center; color: #8E0E16;">Family Mandap & Centering Comparison</h1>
+  <p style="text-align: center; color: #705851; margin-bottom: 2rem;">Red vertical line shows the exact 50% horizontal center. The banner below is also centered at 50%.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>1. family_illustration_transparent.png (Original Initial Asset)</h3>
+      <p style="font-size: 12px; color: #666;">Size: 1376x768 &bull; The original initial floral mandap asset before older_mandap</p>
+      <div class="preview-box">
+        <div class="center-line"></div>
+        <img src="/images/family_illustration_transparent.png" alt="family_illustration_transparent">
+      </div>
+      <div class="banner">
+        <span>BIYANI FAMILY</span>
+        <span class="banner-divider"></span>
+        <span>VERMA FAMILY</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>2. family_mandap_perfect.png (High-Res Centered Mandap)</h3>
+      <p style="font-size: 12px; color: #666;">Size: 1850x1212 &bull; Authentic colors, floral arch & people perfectly balanced</p>
+      <div class="preview-box">
+        <div class="center-line"></div>
+        <img src="/images/family_mandap_perfect.png" alt="family_mandap_perfect">
+      </div>
+      <div class="banner">
+        <span>BIYANI FAMILY</span>
+        <span class="banner-divider"></span>
+        <span>VERMA FAMILY</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>3. family_with_older_mandap.png (Original Older Mandap - Unshifted)</h3>
+      <p style="font-size: 12px; color: #666;">Size: 2024x1276 &bull; Notice the leftward shift of people</p>
+      <div class="preview-box">
+        <div class="center-line"></div>
+        <img src="/images/family_with_older_mandap.png" alt="family_with_older_mandap">
+      </div>
+      <div class="banner">
+        <span>BIYANI FAMILY</span>
+        <span class="banner-divider"></span>
+        <span>VERMA FAMILY</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>4. family_members_pure.png (Prior Cutout - With Grey/Damaged Person)</h3>
+      <p style="font-size: 12px; color: #c00;">Size: 1850x1181 &bull; REJECTED BY USER - Note desaturated/greyed person</p>
+      <div class="preview-box">
+        <div class="center-line"></div>
+        <img src="/images/family_members_pure.png" alt="family_members_pure">
+      </div>
+      <div class="banner">
+        <span>BIYANI FAMILY</span>
+        <span class="banner-divider"></span>
+        <span>VERMA FAMILY</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+
